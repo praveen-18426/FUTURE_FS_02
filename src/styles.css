@@ -1,0 +1,145 @@
+/* Global styles for Mini E-Commerce */
+:root{
+	--primary: #0d6efd;
+	--muted: #6c757d;
+	--bg: #f4f6f9;
+	--card: #ffffff;
+	--accent: #1E1E1E;
+	--brand: #6280BF; /* requested primary */
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+	margin:0;
+	padding:0 0 120px; /* room for fixed footer (reduced) */
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	/* Light blue -> light violet gradient */
+	background: linear-gradient(135deg, #cfe8ff 0%, #e6d4ff 60%);
+	background-attachment: fixed;
+	color:#fff;
+	-webkit-font-smoothing:antialiased;
+}
+
+/* Navbar */
+.navbar{box-shadow:0 4px 18px rgba(2,6,23,0.12);background:linear-gradient(90deg,#87CEFA,#7ec8ff)} /* sky blue gradient */
+.navbar .navbar-brand{font-weight:700;color:#000}
+.navbar .nav-link{color:rgba(0,0,0,0.95)}
+.navbar .nav-link:hover{color:#000}
+
+/* Hamburger */
+.btn-link[aria-label]{font-size:20px;color:#000}
+
+/* Hero / container tweaks */
+.container{max-width:1140px}
+
+/* Product card */
+.product-card{transition:transform .18s ease,box-shadow .18s ease}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 8px 24px rgba(16,24,40,0.08)}
+.product-card .product-img{height:200px;object-fit:cover;background:#f8f9fa}
+.product-card .card-body{padding:0.9rem;color:#111}
+.product-card .card-title{font-size:1rem;margin-bottom:.25rem}
+.product-card .card-text{font-size:.85rem;color:var(--muted);min-height:38px}
+
+.price{font-weight:700;color:#111}
+
+/* Buttons */
+.btn-primary{background:linear-gradient(180deg,var(--primary),#0b5ed7);border:0}
+.btn-outline-primary{border-color:rgba(13,110,253,.15)}
+
+/* Cart list */
+.cart-item img{border-radius:6px}
+.cart-item .title{font-weight:600}
+
+/* Checkout */
+.checkout-summary .list-group-item{background:transparent;border-radius:8px;border:1px solid rgba(0,0,0,0.04);margin-bottom:8px}
+
+/* Footer */
+.app-footer{position:fixed;left:0;right:0;bottom:0;background:#e9f9f6;padding:8px 12px;border-top-left-radius:12px;border-top-right-radius:12px;box-shadow:0 -4px 16px rgba(2,6,23,0.06);z-index:1200}
+.app-footer .footer-inner{max-width:1140px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.app-footer .footer-row{display:flex;justify-content:space-between;align-items:center}
+.app-footer .footer-left{display:flex;flex-direction:column;gap:6px;color:#083241;font-size:13px}
+.app-footer .footer-center{display:flex;flex-direction:row;gap:18px;align-items:center;font-size:13px}
+.app-footer .footer-center h6{margin:0;color:#083241;font-weight:700;font-size:13px}
+.app-footer .footer-center a{display:block;color:#083241;text-decoration:none}
+.app-footer .footer-right{display:flex;gap:6px;align-items:center}
+.app-footer .footer-link{color:#083241;text-decoration:none;font-size:13px}
+.app-footer .footer-link:hover{text-decoration:underline}
+.app-footer .socials a{margin-left:6px;color:#083241;opacity:.95;text-decoration:none}
+.app-footer .social-link svg{vertical-align:middle}
+.app-footer .social-link{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:rgba(8,50,65,0.04);color:#083241}
+.app-footer .social-link:hover{background:rgba(8,50,65,0.08)}
+.app-footer .contact-btn{background:transparent;border:1px solid rgba(8,50,65,0.08);color:#083241;padding:6px 10px;border-radius:8px}
+
+/* Position Contact us at the bottom-left beneath copyright */
+.app-footer .contact-block{order:2}
+.app-footer .copyright-row{display:flex;justify-content:space-between;align-items:center}
+.app-footer .left-bottom{display:flex;flex-direction:column;align-items:flex-start}
+
+@media (max-width:768px){
+	.app-footer .footer-row{flex-direction:column;align-items:center}
+	.app-footer .footer-center{flex-direction:column;gap:8px}
+	.app-footer .left-bottom{align-items:center}
+}
+
+/* Ensure "Follow us" label is black and prominent */
+.app-footer .follow-us{color:#000;font-weight:700;margin-right:8px}
+
+/* Contact block sits below the copyright on narrow and still aligned nicely on wide */
+.app-footer .contact-block{display:flex;align-items:center}
+.app-footer .contact-block .contact-btn{margin-left:0}
+
+@media (max-width:768px){
+	.app-footer .footer-inner{flex-direction:column;align-items:center;text-align:center}
+	.app-footer .footer-left,
+	.app-footer .footer-center,
+	.app-footer .footer-right{align-items:center}
+	.app-footer .footer-left{margin-bottom:12px}
+	.app-footer .footer-right{margin-top:8px}
+	.app-footer .contact-btn{margin:0 auto}
+}
+
+
+@media (max-width:576px){
+	.product-card .product-img{height:140px}
+}
+
+/* Filter panel */
+.filter-panel{position:fixed;left:-360px;top:0;bottom:0;width:360px;background:var(--card);box-shadow:8px 0 30px rgba(2,6,23,0.12);z-index:1600;transition:left .28s ease;padding:18px;border-top-right-radius:12px;border-bottom-right-radius:12px}
+.filter-panel.open{left:0}
+.filter-panel-inner{height:100%;display:flex;flex-direction:column}
+
+/* Make filter headings and labels dark/black for readability */
+.filter-title, .filter-heading{color:#000}
+.filter-label{color:#111}
+.filter-panel .form-check-input{border-color:rgba(0,0,0,0.12)}
+
+/* Payment cards and rounded theme */
+.payment-card{border-radius:12px;padding:12px;border:1px solid rgba(0,0,0,0.06);cursor:pointer}
+.payment-card.selected{background:#6280BF;color:#fff}
+.payment-card{transition:transform .12s ease,box-shadow .12s ease}
+.payment-card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,0.08)}
+
+/* modal wide variant for checkout modal */
+.order-modal-card{max-width:900px}
+.payment-card{padding:12px;border-radius:12px;margin-bottom:8px}
+
+@media (max-width:768px){
+	.order-modal-card{max-width:95%;padding:12px}
+}
+
+/* Buttons themed */
+.btn-primary{background:var(--brand);border:0}
+.btn-outline-secondary{border-radius:12px}
+
+/* Soft cards */
+.card{border-radius:12px;background:rgba(255,255,255,0.95);color:#111}
+
+
+/* Order confirmation modal */
+.order-modal{position:fixed;inset:0;background:rgba(2,6,23,0.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:2000}
+.order-modal-card{background:#fff;border-radius:14px;max-width:520px;width:100%;box-shadow:0 10px 40px rgba(16,24,40,0.2)}
+.btn-warning{background:linear-gradient(90deg,#ffc107,#ffbf00);border:0;color:#111}
+.btn-lg{padding:0.75rem 1rem}
+
+
